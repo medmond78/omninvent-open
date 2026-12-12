@@ -11,20 +11,13 @@
 <p align="center"><a href="https://omninvent.github.io/omninvent-open/"><img src="docs/assets/film/teaser.gif" alt="Omninvent Open 宣传片" width="100%"></a></p>
 <p align="center"><a href="https://omninvent.github.io/omninvent-open/">看完整版，一分钟，带声音</a></p>
 
-> [!TIP]
-> **作者的其他项目**
-> - **[Academic Humanizer](https://github.com/AIScientists-Dev/academic-humanizer)**：给 AI 辅助写的学术稿做个性化修改，保留你自己的文风，论点、数字和引用一个不动。
-> - **[WorldSeed](https://github.com/AIScientists-Dev/WorldSeed)**：一个多智能体世界引擎，AI 智能体在里面生活、交谈、竞争、结盟。
->
-> 欢迎关注 [YouTube](https://www.youtube.com/@MorphMindAI) 和[小红书](#关注作者)。
-
 <p align="center"><img src="docs/assets/anim/montage.gif" alt="九台智能设备" width="100%"></p>
 
 <p align="center"><a href="README.md">English</a> · <a href="https://omninvent.github.io/omninvent-open/">网站</a> · <a href="https://omninvent.github.io/omninvent-open/starter/">Starter</a> · <a href="https://omninvent.github.io/omninvent-open/report.html">评测报告</a></p>
 
-以前做一台硬件产品，要一个团队忙好几个月。我们做了一套系统来干这些工程活。你说想要什么设备，它来定外形、选零件算价钱、接线、算供电、画出能直接打印的外壳、写固件和装配说明。每一步都要先过工程检查，才能往下走。
+Omninvent Open 是一个开源的 AI 硬件设计工具包。用一句话描述一台小型智能设备，编程助手就会给出接线、零件清单和能直接打印的外壳。仓库里有一个今天就能用的入门技能，九台从头到尾设计完、文件全部公开的设备，还有一套基准：测 AI 系统能不能在设备做出来之前抓到工程错误。我们自己的检查在 161 个故意埋下的错误里抓到 129 个，在 49 个正确设计里只误拦 1 个。
 
-这个仓库是公开的那部分：系统做出来的九台设备，一个今天就能用的入门技能，还有一套基准。
+以前做一台硬件产品，要一个团队忙好几个月。我们做了一套系统来干这些工程活。你说想要什么设备，它来定外形、选零件算价钱、接线、算供电、画出能直接打印的外壳、写固件和装配说明。每一步都要先过工程检查，才能往下走。
 
 ## Starter：现在就能用
 
@@ -170,11 +163,50 @@ python benchmark/score.py predictions.jsonl
 
 **加一个你自己的模板。** 这是我们最需要帮手的地方。你要是知道一台跑得通的开源设计，就把它写成模板：填一份 `template.json`，写一页简短的 README，提一个 pull request。要填哪些字段、要带什么，都写在 [`templates/README.md`](templates/README.md) 里。
 
+## 路线图
+
+Omninvent Open 会一步步往前走。现在有的，和接下来要来的：
+
+- [x] 入门技能：接线、零件清单、能打印的外壳、三维预览
+- [x] 九台从头到尾设计完的设备，文件全部公开
+- [x] 基准：210 个设计，161 个埋了错，附参考结果
+- [ ] 其他 AI 系统在基准上的成绩
+- [ ] 基准里补更多装配用例：配合、间隙、螺丝
+- [ ] 固件：为设备写好程序，在模拟芯片上开机运行
+- [ ] 电源检查：最费电的那一瞬间够不够
+- [ ] 打印检查：每个零件打印前先切片
+- [ ] 定制电路板：画好板并过规则检查
+- [ ] 一步步的三维装配指南
+- [ ] 从设计到一台做好的设备
+
+想跟进可以点 Star，或者关注仓库（Watch → Custom → Releases），每一项上线时会收到通知。
+
+## 常见问题
+
+**有没有 AI 硬件设计的评测基准？**
+有。这个仓库里的[基准](#基准)测的是：AI 系统能不能在设备做出来之前抓到工程错误。一共 210 个设计，其中 161 个各埋了一个错，比如稳压芯片超载、螺丝比要拧进去的壁还长；另外 49 个看着怪，其实是对的。我们自己的检查抓到 161 个里的 129 个，49 个正确设计里只误拦 1 个。给你自己的系统打分，每个用例写一行就行。
+
+**AI 能给 ESP32 项目出接线图和零件清单吗？**
+能。装上[入门技能](#starter现在就能用)，用一句话描述设备，编程助手会写出接线表和接线图、带数量的零件清单，以及 STEP 和 STL 格式的外壳。[`starter/examples/`](starter/examples/) 里的两个例子就是这样出来的，所有输出文件都在。
+
+**Claude Code 有做硬件设计的技能吗？**
+有。[`starter/`](starter/) 就是一个技能文件夹，Claude Code、Codex 和 Cursor 都能用。外壳用 build123d 画，所以三维模型是一段可以读、可以改的代码。把它复制进技能文件夹，说出你想要的设备就行。
+
+**我不是硬件工程师，也能做出样机吗？**
+入门技能用的是现成模块接线，不需要定制电路板。有一台 3D 打印机和一把烙铁，就能走完大半。你会拿到要买的零件、每根线怎么接，以及能打印的外壳。展示里的九台是完整的设计方案；从设计到一台做好的设备，这一段我们正在做。
+
 ## 在本机看网站
 
 ```
 python3 -m http.server -d docs 4310
 ```
+
+> [!TIP]
+> **作者的其他项目**
+> - **[Academic Humanizer](https://github.com/AIScientists-Dev/academic-humanizer)**：给 AI 辅助写的学术稿做个性化修改，保留你自己的文风，论点、数字和引用一个不动。
+> - **[WorldSeed](https://github.com/AIScientists-Dev/WorldSeed)**：一个多智能体世界引擎，AI 智能体在里面生活、交谈、竞争、结盟。
+>
+> 欢迎关注 [YouTube](https://www.youtube.com/@MorphMindAI) 和[小红书](#关注作者)。
 
 ## 关注作者
 

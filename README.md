@@ -11,20 +11,13 @@
 <p align="center"><a href="https://omninvent.github.io/omninvent-open/"><img src="docs/assets/film/teaser.gif" alt="Omninvent Open: one device, from a sentence to a full design package" width="100%"></a></p>
 <p align="center"><a href="https://omninvent.github.io/omninvent-open/">Watch the full film, one minute, with sound</a></p>
 
-> [!TIP]
-> **More from the author**
-> - **[Academic Humanizer](https://github.com/AIScientists-Dev/academic-humanizer)**: personalized editing for AI-assisted academic drafts that keeps your voice and every claim, number and citation intact.
-> - **[WorldSeed](https://github.com/AIScientists-Dev/WorldSeed)**: a multi-agent world engine where AI agents live, talk, compete and ally.
->
-> Follow on [YouTube](https://www.youtube.com/@MorphMindAI) and [Rednote](#follow-the-author).
-
 <p align="center"><img src="docs/assets/anim/montage.gif" alt="Nine intelligent devices, each designed from a one-line idea" width="100%"></p>
 
 <p align="center"><a href="README.zh-CN.md">中文</a> · <a href="https://omninvent.github.io/omninvent-open/">Site</a> · <a href="https://omninvent.github.io/omninvent-open/starter/">Starter</a> · <a href="https://omninvent.github.io/omninvent-open/report.html">Evaluation report</a></p>
 
-A hardware product used to need a team and several months. We built a system that does the engineering. You describe the device. It designs the form, picks and prices the parts, wires them, sizes the power, models an enclosure you can print, and writes the firmware and the build guide. Each step has to pass engineering checks before the next one starts.
+Omninvent Open is an open-source toolkit for AI hardware design. Describe a small smart device in one sentence, and a coding agent produces the wiring, the parts list and a printable enclosure. It contains a starter skill you can use today, nine devices designed end to end with every file open, and Bench, a benchmark that tests whether an AI system catches engineering mistakes before a device is built. Our own checks catch 129 of the 161 planted faults and wrongly block 1 of 49 sound designs.
 
-This repo is the open part: nine devices the system designed, a starter you can use today, and a benchmark.
+A hardware product used to need a team and several months. We built a system that does the engineering. You describe the device. It designs the form, picks and prices the parts, wires them, sizes the power, models an enclosure you can print, and writes the firmware and the build guide. Each step has to pass engineering checks before the next one starts.
 
 ## Starter: use it now
 
@@ -170,11 +163,50 @@ A template is a starting point built on an open design that many people already 
 
 **Add your own template.** This is where we most want help. If you know an open design that works, write it down as a template: fill in one `template.json`, add a short README, open a pull request. The fields and the checklist are in [`templates/README.md`](templates/README.md).
 
+## Roadmap
+
+Omninvent Open grows in steps. What is here today, and what is coming next:
+
+- [x] Starter skill: wiring, parts list, printable enclosure, 3D preview
+- [x] Nine devices designed end to end, every file open
+- [x] Bench: 210 designs, 161 planted mistakes, reference result
+- [ ] Bench results for other AI systems
+- [ ] More assembly cases on Bench: fit, clearance, screws
+- [ ] Firmware: written for the device and booted on a simulated chip
+- [ ] Power check at the moment of peak draw
+- [ ] Print check: every part sliced before you print
+- [ ] Custom circuit boards, laid out and rule-checked
+- [ ] Step-by-step 3D assembly guides
+- [ ] From a design to a finished device
+
+Star the repo to follow along, or watch it (Watch → Custom → Releases) to hear when each one lands.
+
+## Questions
+
+**Is there a benchmark for AI hardware design?**
+Yes. [Bench](#bench), in this repo, tests whether an AI system catches engineering mistakes before a device is built. It has 210 designs. 161 have one planted mistake, such as an overloaded regulator or a screw longer than the wall it goes into. The other 49 are correct designs that look odd. Our own checks catch 129 of the 161 and wrongly block 1 of the 49. Scoring your own system takes one line per case.
+
+**Can AI make the wiring diagram and parts list for an ESP32 project?**
+Yes. Install the [starter skill](#starter-use-it-now) and describe the device in a sentence. The agent writes a wiring table and diagram, a parts list with quantities, and an enclosure in STEP and STL. Both examples in [`starter/examples/`](starter/examples/) came out this way, with every output file included.
+
+**Are there Claude Code skills for hardware design?**
+Yes. [`starter/`](starter/) is a skill folder that works with Claude Code, Codex and Cursor. It uses build123d for the enclosure, so the 3D model is code you can read and change. Copy it into your skills folder and ask for a device.
+
+**I'm not a hardware engineer. Can I still make a prototype?**
+The starter uses off-the-shelf modules wired together, not a custom circuit board. A 3D printer and a soldering iron get you most of the way. You get the parts to buy, where each wire goes and an enclosure to print. The nine devices in the showcase are complete design packages; we are working on the path from a design to a finished device.
+
 ## Run the site locally
 
 ```
 python3 -m http.server -d docs 4310
 ```
+
+> [!TIP]
+> **More from the author**
+> - **[Academic Humanizer](https://github.com/AIScientists-Dev/academic-humanizer)**: personalized editing for AI-assisted academic drafts that keeps your voice and every claim, number and citation intact.
+> - **[WorldSeed](https://github.com/AIScientists-Dev/WorldSeed)**: a multi-agent world engine where AI agents live, talk, compete and ally.
+>
+> Follow on [YouTube](https://www.youtube.com/@MorphMindAI) and [Rednote](#follow-the-author).
 
 ## Follow the author
 
